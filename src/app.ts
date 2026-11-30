@@ -1,12 +1,9 @@
+import "@tweakpad/ui/styles.css";
 import "./style.css";
+import { Pane } from "@tweakpad/devkit";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Pane } from "tweakpane";
 import { MainScene } from "./scene/main";
-import {
-  StatsBladeApi,
-  StatsPanePluginBundle,
-} from "./tweak-pane/stats-blade";
 
 const params = {
   color: "#8fd3ff",
@@ -38,9 +35,12 @@ controls.enableDamping = true;
 const mainScene = new MainScene(params.color);
 
 const pane = new Pane({ container: paneHost, title: "Settings" });
-pane.registerPlugin(StatsPanePluginBundle);
-const stats = pane.addBlade({ view: "stats" }) as StatsBladeApi;
-stats.setRenderer(renderer.capabilities.isWebGL2 ? "WebGL2" : "WebGL");
+const stats = pane.addPerformanceMonitor({
+  source: "manual",
+  layout: "paged",
+  graphs: { frame: ["fps", "frameTime", "heap"] },
+  markers: [{ id: "renderer", text: "WebGL2", title: "Rendering backend" }],
+});
 
 pane.addBinding(params, "color").on("change", () => {
   mainScene.setCubeColor(params.color);
