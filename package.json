@@ -10,9 +10,9 @@
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
-    "@tweakpane/core": "^2.0.5",
-    "three": "0.187.0",
-    "tweakpane": "4.0.5"
+    "@tweakpad/devkit": "^0.0.5",
+    "@tweakpad/ui": "^0.5.3",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",

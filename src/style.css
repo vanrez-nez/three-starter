@@ -29,7 +29,6 @@ body {
   width: min(256px, calc(100vw - 32px));
 }
 
-.pane-host .tp-dfwv {
-  position: static !important;
-  width: 100% !important;
+.pane-host tweak-pane {
+  --tweak-pane-width: 100%;
 }
